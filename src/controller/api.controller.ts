@@ -10,7 +10,6 @@ export const createApiKey = async (req: Request, res: Response) => {
 	try {
 		const { userid, description } = req.body;
 		const ip = req.ip;
-		console.log(ip);
 		const user = await db.query(`SELECT * FROM users WHERE id = $1 `, [
 			userid,
 		]);
